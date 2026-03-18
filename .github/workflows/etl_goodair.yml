@@ -30,4 +30,4 @@ jobs:
         OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
         AQICN_API_KEY: ${{ secrets.AQICN_API_KEY }}
         DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      run: python ton_script_principal.py 
+      run: python goodair.py 
