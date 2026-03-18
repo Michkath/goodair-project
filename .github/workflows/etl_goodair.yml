@@ -1,0 +1,33 @@
+name: Automatisation ETL GoodAir
+
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch: 
+
+jobs:
+  execution-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 1. Récupération de ton code
+      uses: actions/checkout@v3
+
+    - name: 2. Installation de Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: 3. Installation des librairies
+      run: |
+        python -m pip install --upgrade pip
+        pip install requests python-dotenv psycopg2-binary
+
+    - name: 4. Lancement du script ETL
+
+      env:
+        OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+        AQICN_API_KEY: ${{ secrets.AQICN_API_KEY }}
+        DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      run: python ton_script_principal.py 
